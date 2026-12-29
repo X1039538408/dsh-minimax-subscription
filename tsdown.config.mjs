@@ -1,0 +1,55 @@
+import { defineConfig } from 'tsdown'
+
+const id = 'dsh-moonrail-minimax'
+const hostExternal = [
+  '@deepseek-ai/cordis',
+  '@deepseek-ai/dsh-credentials',
+  '@deepseek-ai/dsh-llm',
+  '@deepseek-ai/dsh-llm-pi-ai',
+  '@deepseek-ai/dsh-web',
+  '@deepseek-ai/schemastery',
+  '@earendil-works/pi-ai',
+  '@earendil-works/pi-ai/providers/minimax',
+]
+const clientExternal = [
+  'react',
+  'react/jsx-runtime',
+  '@deepseek-ai/cordis',
+  '@deepseek-ai/dsh-client-ui-primitives',
+  '@deepseek-ai/dsh-client-ui-slots',
+]
+
+export default defineConfig([
+  {
+    name: id,
+    entry: { index: 'src/index.js' },
+    outDir: 'lib',
+    format: ['esm'],
+    platform: 'node',
+    target: 'es2024',
+    fixedExtension: false,
+    dts: false,
+    clean: true,
+    deps: { neverBundle: hostExternal },
+  },
+  {
+    name: `${id}/client`,
+    entry: { client: 'src/client.jsx' },
+    outDir: 'lib',
+    format: 'cjs',
+    platform: 'browser',
+    target: 'es2022',
+    dts: false,
+    sourcemap: false,
+    clean: false,
+    deps: { neverBundle: clientExternal },
+    define: { 'process.env.NODE_ENV': JSON.stringify(process.env.NODE_ENV ?? 'production') },
+    outputOptions: {
+      entryFileNames: 'client.js',
+      banner: `window.__ModuleLoader__.load({ id: ${JSON.stringify(id)}, factory: (require) => {`,
+      footer: 'return module.exports; } });',
+      intro: 'var module = { exports: {} }; var exports = module.exports;',
+    },
+  },
+])
+
