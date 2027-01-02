@@ -21,6 +21,6 @@ for (const host of readdirSync('tests/hosts').sort()) {
   if (run.error) throw run.error
   if (run.status !== 0) process.exit(run.status ?? 1)
 }
-for (const n of [1,2,3,4]) assert(versions.has(`0.3.0-rc.${n}`))
-assert(versions.has('0.3.0-rc.5'))
+for (const n of [1,2,3,4,5]) assert(versions.has(`0.3.0-rc.${n}`))
 for (const n of [1,2]) assert(versions.has(`0.4.0-rc.${n}`))
+for (const n of [1,2]) assert(versions.has(`0.4.1-alpha.${n}`))

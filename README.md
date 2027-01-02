@@ -1,6 +1,6 @@
-# 月轨 · MiniMax 订阅 v1.1.3
+# 月轨 · MiniMax 订阅 v1.1.4
 
-独立的 DSH 社区插件，适用于 DSH `0.3.0-rc.1` 至 `0.3.0-rc.5` 以及 `0.4.0-rc.1`、`0.4.0-rc.2`。保留原有账号记录，可以和月轨 Kimi 共存。
+独立的 DSH 社区插件，适用于 DSH `0.3.0-rc.1` 至 `0.3.0-rc.5`、`0.4.0-rc.1`、`0.4.0-rc.2` 以及 `0.4.1-alpha.1`、`0.4.1-alpha.2`。保留原有账号记录，可以和月轨 Kimi 共存。
 
 ## 通过插件市场安装与更新（推荐）
 
@@ -26,6 +26,6 @@ https://raw.githubusercontent.com/X1039538408/dsh-plugins/main/market.json
 
 ## 开发
 
-Node 24.13，pnpm 10.32.1。运行 `pnpm install --frozen-lockfile`、`pnpm build`、`pnpm test` 和 `pnpm pack`。七个版本均使用模拟凭据及网络，不消费真实额度。仓库已提交构建产物 `lib/`，通过市场 Git 地址安装时直接使用。
+Node 24.13，pnpm 10.32.1。运行 `pnpm install --frozen-lockfile`、`pnpm build`、`pnpm test` 和 `pnpm pack`。九个版本均使用模拟凭据及网络，不消费真实额度。仓库已提交构建产物 `lib/`，通过市场 Git 地址安装时直接使用。
 
 沿用 [月轨 Kimi](https://github.com/X1039538408/dsh-kimi-subscription) 的构建配置、测试加载器和账户通道。原项目 [BaronCyrus/dsh-kimi-subscription](https://github.com/BaronCyrus/dsh-kimi-subscription)，MIT 许可，版权声明随包保留。
